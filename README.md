@@ -1,6 +1,6 @@
 # B.Yasvanth — Portfolio & World Log
 
-Static personal portfolio website for GitHub Pages and a custom `.me` domain (no build step or framework required).
+Static personal portfolio website for [yasvanth-coder/portfolio](https://github.com/yasvanth-coder/portfolio) and GitHub Pages (no build step or framework required).
 
 ## Files
 
@@ -16,12 +16,12 @@ Static personal portfolio website for GitHub Pages and a custom `.me` domain (no
 - `assets/avatar.png` — Browser tab favicon
 - `CNAME.example` — Template for your `.me` custom domain
 
-## Deploy to GitHub Pages (with a `.me` domain)
+## Deploy to GitHub Pages
 
-1. Rename `CNAME.example` to `CNAME` (no extension) and replace `yourdomain.me` with your exact `.me` domain.
-2. Upload/push all files from this folder (except `manga.css`, which is an unused leftover from an earlier draft) to your `yasvanth-coder.github.io` repository.
-3. In GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch (`main` / root)**.
-4. Set your `.me` DNS records to point to GitHub Pages and enable **Enforce HTTPS**.
+1. Keep the website files and `assets` folder in the repository root.
+2. In GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch (`main` / root)**.
+3. Keep the existing `CNAME` file for your custom domain. Only replace it with a copy of `CNAME.example` if you intentionally change domains.
+4. In VS Code, commit your changes and use **Sync Changes** to push them to GitHub.
 
 ## Local Preview
 
