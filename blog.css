@@ -149,18 +149,6 @@ img {
   image-rendering: crisp-edges;
 }
 
-.globe-caption {
-  position: absolute;
-  bottom: 0.35rem;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-  pointer-events: none;
-}
-
 .hero-copy {
   display: flex;
   flex-direction: column;
