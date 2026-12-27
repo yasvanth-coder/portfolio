@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog &amp; World Timeline — B.Yasvanth</title>
+  <meta name="description" content="B.Yasvanth's dark pixelated globe blog and timeline of events — current location Chandigarh, India (#AlgOlympia), plus pinned destinations Finland, Japan, Australia, New Zealand, and California." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="blog.css" />
+  <link rel="icon" type="image/png" href="assets/avatar.png" />
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="back-link">
+        <span aria-hidden="true">←</span>
+        <span>B.Yasvanth</span>
+      </a>
+      <span class="topbar-title">World Log · Pixel Globe</span>
+      <span class="topbar-clock" id="navClock">India · --:--</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Centered Interactive 3D Bayer-Dithered Pixelated Globe -->
+    <section class="globe-hero" aria-label="Interactive pixelated world globe">
+      <div class="globe-stage">
+        <canvas id="globeCanvas" aria-label="Rotating 3D pixelated Earth globe with pinned locations"></canvas>
+        <div class="globe-caption">drag to rotate · click any pin</div>
+      </div>
+    </section>
+
+    <!-- Timeline of Events & Radar Destinations -->
+    <section class="timeline-section" id="timeline" aria-label="Timeline of events">
+      <div class="section-head">
+        <h2 class="section-title">Timeline of Events</h2>
+      </div>
+
+      <div class="timeline">
+        <!-- EVENT 01 — REAL HACKATHON (7 AUGUST · CHANDIGARH, INDIA) -->
+        <article class="timeline-item is-home is-selected" data-loc="chandigarh">
+          <div class="item-meta">
+            <div class="meta-left">
+              <span class="date-pill">7 AUGUST 2026</span>
+              <span class="pin-pill">Chandigarh, India · CURRENT</span>
+            </div>
+            <span class="coords-inline">30.73°N, 76.78°E</span>
+          </div>
+
+          <h3 class="item-title">First-Ever Hackathon — #AlgOlympia (FractureLens)</h3>
+
+          <div class="event-layout">
+            <div>
+              <p class="item-body">
+                Excited to share that I participated in my first-ever hackathon,
+                <a class="inline-link" href="https://www.linkedin.com/search/results/all/?keywords=%23algolympia&origin=HASH_TAG_FROM_FEED" target="_blank" rel="noopener noreferrer">#AlgOlympia</a>,
+                conducted at
+                <a class="inline-link" href="https://www.linkedin.com/in/uims-chandigarhuniversity-945443298/" target="_blank" rel="noopener noreferrer">uims_chandigarhuniversity</a>.
+              </p>
+              <p class="item-body">
+                Along with my teammates, we built and deployed a website and trained a machine learning model for X-ray image analysis.
+                Our project detects bone fractures and highlights the cracked area, helping doctors make the diagnosis process easier and faster—not to replace them, but to support their work.
+              </p>
+              <p class="item-body">
+                The project can also be useful for medical students, allowing them to test and improve their diagnostic skills.
+                This experience taught us a lot about teamwork, web development, machine learning, and problem-solving under pressure.
+              </p>
+
+              <div class="tag-row">
+                <span class="tag">#AlgOlympia</span>
+                <span class="tag">FractureLens</span>
+                <span class="tag">Machine Learning</span>
+                <span class="tag">Web Deployment</span>
+                <span class="tag">Teamwork</span>
+              </div>
+            </div>
+
+            <div class="photo-frame" id="photoPanel" role="button" tabindex="0" aria-label="Zoom into #AlgOlympia team photo">
+              <img src="assets/algolympia.jpg" alt="B.Yasvanth and teammates with FractureLens at the #AlgOlympia hackathon" />
+              <div class="photo-label">
+                <span>FractureLens · UIMS CU</span>
+                <span>ZOOM ↗</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>© <span id="footerYear">2026</span> B.Yasvanth</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/yasvanth-coder" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/b-yasvanth-0ab080406/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Photo Zoom Lightbox -->
+  <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="#AlgOlympia team photo zoomed view">
+    <div class="lightbox-inner">
+      <img src="assets/algolympia.jpg" alt="Zoomed view of B.Yasvanth and teammates at #AlgOlympia with FractureLens on screen" />
+      <div class="lightbox-bar">
+        <span>#AlgOlympia · 7 August 2026 · UIMS Chandigarh University — FractureLens Squad</span>
+        <button type="button" class="close-btn" id="closeLightbox">Close ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="globe.js"></script>
+</body>
+</html>

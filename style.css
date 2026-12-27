@@ -1,0 +1,516 @@
+/* ==========================================================================
+   B. Yasvanth — Single-Page Full-Stack Engineer Portfolio
+   Pixel Ocean up to ABOUT + Hanging Dragonslayer Sword + 3D Glowing Whale
+   ========================================================================== */
+
+:root {
+  --bg-sky: #A9D6F5;
+  --text: #0b1e33;
+  --text-secondary: #1b3654;
+  --text-muted: #1e3f63;
+  --line: rgba(15, 42, 72, 0.2);
+  --line-hover: rgba(20, 90, 153, 0.6);
+  --surface: rgba(242, 249, 254, 0.94);
+  --surface-hover: #ffffff;
+  --accent: #145A99;
+  --accent-warm: #145A99;
+  --btn-bg: rgba(245, 250, 255, 0.96);
+  --btn-hover: #ffffff;
+  --manga-bg: #FFC94D;
+  --manga-ink: #0b1e33;
+  --footer-ink: rgba(241, 248, 255, 0.94);
+  --footer-shadow: 0 1px 3px rgba(7, 20, 42, 0.78);
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme="dark"] {
+  --bg-sky: #070B18;
+  --text: #eef5fc;
+  --text-secondary: #c7d6ea;
+  --text-muted: #b8cde8;
+  --line: rgba(143, 184, 232, 0.24);
+  --line-hover: rgba(56, 189, 248, 0.72);
+  --surface: rgba(11, 18, 38, 0.92);
+  --surface-hover: rgba(18, 30, 58, 0.98);
+  --accent: #38bdf8;
+  --accent-warm: #38bdf8;
+  --btn-bg: #0f1a34;
+  --btn-hover: #18294e;
+  --manga-bg: #FFC94D;
+  --manga-ink: #070B18;
+  --footer-ink: rgba(203, 220, 242, 0.92);
+  --footer-shadow: 0 1px 4px rgba(4, 8, 20, 0.95);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg-sky);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.3s ease;
+}
+
+body.screen-shake {
+  overflow: hidden;
+  animation: impactShake 0.28s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes impactShake {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-6px, 4px); }
+  35% { transform: translate(5px, -4px); }
+  55% { transform: translate(-4px, 3px); }
+  75% { transform: translate(3px, -2px); }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Crisp Pixelated Ocean Backdrop */
+.ocean-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Real-Time 3D Bayer-Dithered Pixel Humpback Whale Canvas */
+.whale-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  display: block;
+  cursor: pointer;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Top Bar — cleanly right-aligned */
+.topbar {
+  position: relative;
+  z-index: 20;
+  width: min(1080px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 1.2rem 0 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  pointer-events: auto;
+}
+
+.meta-clock {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 0.34rem 0.65rem;
+  border-radius: 8px;
+  background: var(--btn-bg);
+  border: 1px solid var(--line);
+}
+
+.theme-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-btn {
+  position: relative;
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--btn-bg);
+  color: var(--text);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-btn:hover {
+  border-color: var(--line-hover);
+  background: var(--btn-hover);
+  transform: translateY(-1px);
+}
+
+.theme-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; }
+
+/* Balanced 2-column hero nestled cleanly in the sky band above the open ocean & 3D whale */
+.stage {
+  position: relative;
+  z-index: 10;
+  width: min(1080px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1rem, 4.5vh, 2.4rem) 0 1.2rem;
+  pointer-events: none;
+}
+
+.profile {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(1.8rem, 4.5vw, 3.8rem);
+}
+
+.profile-head,
+.about-block {
+  pointer-events: auto;
+}
+
+.profile-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.05rem;
+  text-align: left;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 5.8vw, 4.65rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.name span {
+  color: var(--accent);
+}
+
+.role {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+  font-weight: 500;
+}
+
+.role span {
+  padding: 0 0.25rem;
+  color: var(--accent);
+}
+
+/* Crisp Frosted-Glass About Card */
+.about-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1.65rem, 3vw, 2.15rem);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 22px 54px -26px rgba(7, 11, 24, 0.55);
+}
+
+[data-theme="dark"] .about-block {
+  box-shadow: 0 22px 52px -22px rgba(0, 0, 0, 0.85);
+}
+
+.about-label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-warm);
+}
+
+.about-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.bio {
+  margin: 0;
+  font-size: 1.03rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.bio-closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.48rem;
+  margin-top: 0.25rem;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.interest {
+  padding: 0.26rem 0.68rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Action Links nested cleanly in left column */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+.link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.58rem 1.05rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--btn-bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px -10px rgba(7, 11, 24, 0.55);
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.link-pill:hover {
+  border-color: var(--line-hover);
+  background: var(--btn-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(7, 11, 24, 0.65);
+}
+
+.link-pill:focus-visible,
+.theme-btn:focus-visible,
+.brand-mark:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.link-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .link-primary {
+  color: #070B18;
+  font-weight: 700;
+}
+
+.link-primary:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+
+.link-primary .arrow,
+.link-primary:hover .arrow {
+  color: inherit;
+}
+
+.link-pill .arrow {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.link-pill:hover .arrow {
+  color: var(--accent);
+  transform: translate(1px, -1px);
+}
+
+.link-blog {
+  border-color: rgba(250, 204, 21, 0.45);
+}
+
+.link-blog:hover {
+  border-color: var(--manga-bg);
+}
+
+.blog-chip {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--manga-bg);
+  color: var(--manga-ink);
+  padding: 0.12rem 0.4rem;
+  border-radius: 5px;
+}
+
+/* Footer floating gently at bottom of ocean */
+.ocean-footer {
+  position: relative;
+  z-index: 10;
+  width: min(920px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 0.7rem 0 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--footer-ink);
+  text-shadow: var(--footer-shadow);
+  pointer-events: none;
+}
+
+:root[data-theme="light"] .ocean-footer::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(6, 36, 66, 0.58), transparent);
+  pointer-events: none;
+}
+
+.sea-hint {
+  opacity: 0.82;
+}
+
+/* Full-Viewport Transition Layer */
+.transition-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.transition-canvas.active {
+  opacity: 1;
+}
+
+/* Pure White Flash for the Whale Water-Spout Dark → Light transition (0.5s!) */
+.white-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.white-flash.show {
+  opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 680px) {
+  .topbar,
+  .stage,
+  .ocean-footer {
+    width: calc(100% - 1.5rem);
+  }
+
+  .stage {
+    align-items: flex-start;
+    padding: 1.2rem 0 1rem;
+  }
+
+  .profile {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+
+  .name {
+    font-size: clamp(2.65rem, 12vw, 3.8rem);
+  }
+
+  .about-block {
+    padding: 1.15rem;
+  }
+
+  .bio {
+    font-size: 0.88rem;
+    line-height: 1.58;
+  }
+
+  .link-pill {
+    padding: 0.54rem 0.88rem;
+  }
+
+  .sea-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.screen-shake {
+    animation: none;
+  }
+  .transition-canvas,
+  .white-flash {
+    display: none;
+  }
+}
